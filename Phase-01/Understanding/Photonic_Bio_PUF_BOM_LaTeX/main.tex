@@ -1,0 +1,144 @@
+% !TEX program = xelatex
+% !TEX TS-program = xelatex
+% Compile with XeLaTeX or LuaLaTeX (needed for the rupee symbol via fontspec)
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=24mm,bottom=22mm,left=16mm,right=16mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{longtable,array,booktabs,tabularx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tikz}
+
+% Body font: Times New Roman where it exists (Windows, macOS, Overleaf); otherwise a
+% metric-compatible clone, so line breaks and page count stay identical everywhere.
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{%
+    \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Nimbus Roman}}}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{%
+  \IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{%
+    \IfFontExistsTF{Nimbus Sans}{\setsansfont{Nimbus Sans}}{\setsansfont{DejaVu Sans}}}}
+
+% Times New Roman and its clones have no U+20B9 (rupee), so borrow just that glyph
+% from a serif that does, keeping the symbol visually consistent with the body text.
+\IfFontExistsTF{DejaVu Serif}{\newfontfamily\rupeefont[Scale=0.92]{DejaVu Serif}}{%
+  \IfFontExistsTF{Noto Serif}{\newfontfamily\rupeefont{Noto Serif}}{%
+    \newfontfamily\rupeefont{DejaVuSans.ttf}[Path=./fonts/,Scale=0.9]}}
+\newcommand{\rupee}{{\rupeefont\symbol{"20B9}}}
+
+
+\definecolor{navy}{HTML}{17324D}
+\definecolor{slate}{HTML}{4A5A68}
+\definecolor{lightrow}{HTML}{F3F6F8}
+\definecolor{border}{HTML}{C9D2D9}
+\definecolor{accent}{HTML}{B8860B}
+\definecolor{totalrow}{HTML}{E7EEF4}
+\definecolor{ink}{HTML}{222A30}
+\color{ink}
+
+\titleformat{\section}{\bfseries\large\color{navy}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{white}\bfseries\footnotesize PHOTONIC BIO PUF KEY GENERATOR}
+\fancyhead[R]{\color{white}\footnotesize Prototype Bill of Materials}
+\fancyfoot[L]{\color{slate}\scriptsize Confidential --- Internal project estimate}
+\fancyfoot[R]{\color{slate}\scriptsize Page \thepage}
+\usetikzlibrary{calc}
+\fancyhead[C]{\begin{tikzpicture}[remember picture,overlay]
+ \fill[navy] ($(current page.north west)+(0,-16mm)$) rectangle (current page.north east);
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{22mm}
+{\color{navy}\bfseries\fontsize{23}{29}\selectfont Photonic Bio PUF\\Key Generator\par}
+\vspace{6mm}
+{\color{slate}\fontsize{11.5}{17}\selectfont Recommended Prototype Bill of Materials\\and Component Justification\par}
+\vspace{8mm}
+{\color{accent}\rule{70mm}{0.7mm}}\\[10mm]
+{\color{slate}\fontsize{11.5}{17}\selectfont
+\parbox{140mm}{\centering A laser-speckle biometric terminal that derives a reproducible 256-bit cryptographic key from skin micro-architecture, with active blood-flow liveness verification and zero raw-biometric storage.}\par}
+\vspace{16mm}
+\begin{tabular}{@{}p{38mm}p{102mm}@{}}
+\textcolor{navy}{\bfseries Prepared for} & \textcolor{slate}{Photonic Bio PUF Key Generator project}\\ \hline
+\textcolor{navy}{\bfseries Document type} & \textcolor{slate}{Prototype cost estimate and component rationale}\\ \hline
+\textcolor{navy}{\bfseries Estimated budget} & \textcolor{slate}{\rupee{}40,000--70,000 per prototype unit}\\ \hline
+\textcolor{navy}{\bfseries Status} & \textcolor{slate}{Planning / procurement estimate}\\
+\end{tabular}
+\end{center}
+\newpage
+
+\section{Project overview}
+The Photonic Bio PUF Key Generator is a hardware-and-software security system that converts the unique laser-speckle signature of a person's skin into a reproducible 256-bit cryptographic key. A 650\,nm coherent laser illuminates the fingertip, and the resulting backscattered speckle pattern is captured by a high-speed monochrome camera.
+
+The system uses two complementary signals: a stable spatial speckle signature for identity, and temporal intensity variation caused by active microvascular blood flow for liveness. A fuzzy extractor with Bose--Chaudhuri--Hocquenghem (BCH) error correction then converts the noisy optical response into an exact cryptographic key.
+
+\section{Recommended prototype components}
+The bill of materials below is for one functional prototype. Costs are indicative estimates in Indian rupees for a single unit and exclude labour, applicable taxes, and any laboratory equipment already available.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{lightrow}
+\arrayrulecolor{border}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6mm}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{44mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{70mm}@{}}
+\rowcolor{navy}\color{white}\bfseries \# & \color{white}\bfseries Component & \color{white}\bfseries Recommended selection & \color{white}\bfseries Est. cost (\rupee{}) & \color{white}\bfseries Reason to use \\
+\endfirsthead
+\rowcolor{navy}\color{white}\bfseries \# & \color{white}\bfseries Component & \color{white}\bfseries Recommended selection & \color{white}\bfseries Est. cost (\rupee{}) & \color{white}\bfseries Reason to use \\
+\endhead
+1 & 650 nm laser module & 5 mW, 650 nm continuous-wave red laser diode module & \rupee{}300--800 & Produces coherent illumination. Coherent backscatter from skin creates the high-entropy speckle pattern used as the bio-PUF response. \\
+2 & Laser driver & Adjustable constant-current laser-driver circuit & \rupee{}800--1,500 & Maintains stable and repeatable laser output, reducing illumination-induced variation between enrollment and verification scans. \\
+3 & Beam-expansion optics & Two-lens beam expander or adjustable lens-tube assembly & \rupee{}2,000--5,000 & Expands and conditions the laser beam for uniform finger illumination. A custom lens-pair assembly is more cost-effective than a commercial beam expander. \\
+4 & Narrowband filter & 650 nm bandpass glass filter, 10 nm FWHM & \rupee{}3,000--6,000 & Passes the 650 nm laser wavelength and rejects ambient room light, improving speckle contrast and reducing captured-frame noise. \\
+5 & Camera & IMX296 monochrome global-shutter camera, 1440×1080 at 60 FPS & \rupee{}8,500--12,100 & Meets the 1080p-class, 60 FPS capture requirement. Global shutter avoids motion distortion during fast speckle and blood-flow imaging. \\
+6 & Macro lens & M12 macro lens or C-mount macro lens & \rupee{}1,500--4,000 & Focuses the fingertip speckle field onto the camera sensor at the required magnification and working distance. \\
+7 & Compute host & Raspberry Pi 5 or equivalent single-board computer & \rupee{}8,000--12,000 & Runs camera acquisition, OpenCV/NumPy processing, temporal liveness analysis, BCH fuzzy extraction, decision logic, and the GUI. \\
+8 & Enclosure & Matte-black 3D-printed dark enclosure with integrated finger rest & \rupee{}3,000--6,000 & Blocks ambient-light leakage and stabilizes finger position, reducing motion jitter and improving scan repeatability. \\
+9 & Optical mounts & Laser holder, lens mounts, filter holder, camera mount, posts, screws & \rupee{}3,000--5,000 & Maintains precise, repeatable alignment of the laser, optics, filter, and camera. Alignment stability is essential for reproducible speckle features. \\
+10 & Power and wiring & Regulated power supply, cables, connectors, switch, heat-shrink & \rupee{}1,500--3,000 & Provides safe, stable power and reliable electrical connections for the laser driver, camera, and compute host. \\
+11 & Software stack & Python, OpenCV, NumPy, galois/reedsolo, Streamlit or PyQt5 & No direct cost & Implements speckle processing, BCH-based fuzzy extraction, key derivation, liveness analytics, logging, and the demonstration dashboard. \\
+12 & Test samples & Silicone finger replica, high-resolution printed photo, screen-replay setup & \rupee{}2,000--5,000 & Used to evaluate presentation-attack resistance and calculate APCER, BPCER, and EER. \\
+13 & Laser safety & Interlock, warning labels, enclosed beam path, appropriate eyewear if required & \rupee{}1,000--3,000 & Controls laser exposure and supports safe operation during alignment, testing, and demonstrations. \\
+14 & Spares and contingency & Extra lenses, filters, mounting parts, 3D-print revisions, shipping & \rupee{}4,000--8,000 & Covers alignment iteration, component damage, optical variation, and minor design changes during prototyping. \\
+\end{longtable}
+}
+
+\section{Estimated prototype cost}
+The estimate is grouped by subsystem so procurement, assembly, and testing can be planned independently. The recommended target budget is \rupee{}40,000--70,000 per prototype unit.
+
+\begin{center}
+\small
+\rowcolors{2}{white}{lightrow}
+\begin{tabular}{@{}p{100mm}p{62mm}@{}}
+\rowcolor{navy}\color{white}\bfseries Cost category & \color{white}\bfseries Estimated range \\
+Optical illumination and imaging & \rupee{}16,100--29,400 \\
+Mechanical and electrical hardware & \rupee{}9,000--19,000 \\
+Compute and software & \rupee{}8,000--12,000 \\
+Testing, safety, and contingency & \rupee{}7,000--16,000 \\
+\rowcolor{totalrow}\bfseries Recommended prototype total & \bfseries \rupee{}40,000--70,000 \\
+\end{tabular}
+\end{center}
+
+\section{Component-selection rationale}
+\begin{itemize}[leftmargin=12pt,itemsep=3pt,parsep=0pt]
+\item \textbf{650 nm laser and 10 nm bandpass filter:} These components directly implement the coherent-backscatter speckle-capture approach while suppressing ambient light.
+\item \textbf{IMX296 global-shutter camera:} It provides 1440\,×\,1080 resolution at 60 FPS, supporting both spatial speckle-contrast extraction and temporal blood-flow analysis.
+\item \textbf{Fuzzy extractor with BCH error correction:} PUF responses contain noise. BCH helper data enables reconstruction of the same secret from a noisy response within a defined error-correction threshold.
+\item \textbf{Dual-threshold decision engine:} A valid identity match alone is insufficient. The system must also verify active blood-flow dynamics to reject presentation attacks.
+\item \textbf{Zero-storage design:} Raw biometric data and derived keys are wiped after each session. Only public helper data is retained.
+\end{itemize}
+
+\section{Procurement notes}
+Exact part numbers, camera model, laser output power, lens focal length, compute platform, and enclosure dimensions should be finalised before purchase. An IMX296-based monochrome global-shutter camera is recommended for the first prototype because it balances resolution, frame rate, cost, and Raspberry Pi compatibility.
+
+A custom two-lens beam expander is preferred over a commercial unit for the initial build, while the bandpass filter and laser driver should not be compromised. Laser-safety controls are mandatory: the enclosure must prevent beam escape, and laser power must remain within appropriate exposure limits.
+
+\end{document}

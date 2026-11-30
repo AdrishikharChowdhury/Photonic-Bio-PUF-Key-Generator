@@ -1,0 +1,13 @@
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.toc
+
+# Keep the compiled deliverable
+!main.pdf

@@ -1,57 +1,112 @@
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=0.8in,top=0.9in,bottom=0.9in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[scaled]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype,xcolor,booktabs,array,tabularx,colortbl,enumitem,titlesec,fancyhdr,tcolorbox,hyperref}
-\definecolor{navy}{HTML}{0B3A66}
-\definecolor{lightbg}{HTML}{EEF3F8}
-\definecolor{steel}{HTML}{2A5C8F}
-\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
-\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}[{\color{navy}\titlerule[0.8pt]}]
-\titleformat{\subsection}{\normalsize\bfseries\color{steel}}{}{0em}{}
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{8pt}{4pt}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\bfseries\color{navy}PHOTONIC BIO PUF KEY GENERATOR}
-\fancyhead[R]{\footnotesize\color{navy}Commercialization and Reliability Perspective}
-\fancyfoot[L]{\footnotesize\color{gray}December 2026 \textbar{} Confidential: for project review}
-\fancyfoot[R]{\footnotesize\color{gray}Page \thepage}
-\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0.4pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\setlist{nosep,leftmargin=1.4em,itemsep=3pt}
-\newcolumntype{H}{>{\columncolor{navy}\color{white}\bfseries}X}
-\renewcommand{\arraystretch}{1.35}
+% !TEX program = xelatex
+% !TEX TS-program = xelatex
+% Compile with XeLaTeX or LuaLaTeX (needed for the rupee symbol via fontspec)
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=24mm,bottom=22mm,left=16mm,right=16mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,tabularx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tikz}
+
+% Body font: Times New Roman where it exists (Windows, macOS, Overleaf); otherwise a
+% metric-compatible clone, so line breaks and page count stay identical everywhere.
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{%
+    \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Nimbus Roman}}}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{%
+  \IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{%
+    \IfFontExistsTF{Nimbus Sans}{\setsansfont{Nimbus Sans}}{\setsansfont{DejaVu Sans}}}}
+
+% Times New Roman and its clones have no U+20B9 (rupee), so borrow just that glyph
+% from a serif that does, keeping the symbol visually consistent with the body text.
+\IfFontExistsTF{DejaVu Serif}{\newfontfamily\rupeefont[Scale=0.92]{DejaVu Serif}}{%
+  \IfFontExistsTF{Noto Serif}{\newfontfamily\rupeefont{Noto Serif}}{%
+    \newfontfamily\rupeefont{DejaVuSans.ttf}[Path=./fonts/,Scale=0.9]}}
+\newcommand{\rupee}{{\rupeefont\symbol{"20B9}}}
+
+
+\definecolor{navy}{HTML}{17324D}
+\definecolor{slate}{HTML}{4A5A68}
+\definecolor{lightrow}{HTML}{F3F6F8}
+\definecolor{border}{HTML}{C9D2D9}
+\definecolor{accent}{HTML}{B8860B}
+\definecolor{totalrow}{HTML}{E7EEF4}
+\definecolor{ink}{HTML}{222A30}
+\color{ink}
+
+\titleformat{\section}{\bfseries\large\color{navy}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}{\bfseries\normalsize\color{slate}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{white}\bfseries\footnotesize PHOTONIC BIO PUF KEY GENERATOR}
+\fancyhead[R]{\color{white}\footnotesize Commercialization and Reliability Perspective}
+\fancyfoot[L]{\color{slate}\scriptsize Confidential --- Internal project review, December 2026}
+\fancyfoot[R]{\color{slate}\scriptsize Page \thepage}
+\usetikzlibrary{calc}
+\fancyhead[C]{\begin{tikzpicture}[remember picture,overlay]
+ \fill[navy] ($(current page.north west)+(0,-16mm)$) rectangle (current page.north east);
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{leftmargin=12pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=16pt,itemsep=3pt,parsep=0pt}
+
 \begin{document}
-{\raggedright{\Huge\bfseries\color{navy}Commercialization and Reliability Perspective\par}
-\vspace{4pt}{\Large\color{steel}Photonic Bio PUF Key Generator\par}
-\vspace{4pt}{\itshape\color{gray}Market strategy, returning-user reliability, and Bio Key security assurance\par}
-\vspace{4pt}{\color{navy}\rule{\linewidth}{2pt}}\par}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{22mm}
+{\color{navy}\bfseries\fontsize{23}{29}\selectfont Photonic Bio PUF\\Key Generator\par}
+\vspace{6mm}
+{\color{slate}\fontsize{11.5}{17}\selectfont Commercialization and Reliability\\Perspective\par}
+\vspace{8mm}
+{\color{accent}\rule{70mm}{0.7mm}}\\[10mm]
+{\color{slate}\fontsize{11.5}{17}\selectfont
+\parbox{150mm}{\centering A commercialization and assurance assessment of a laser-speckle biometric terminal that derives a reproducible 256-bit cryptographic key from skin micro-architecture, with active blood-flow liveness verification and zero raw-biometric storage.}\par}
+\vspace{16mm}
+\begin{tabular}{@{}p{38mm}p{102mm}@{}}
+\textcolor{navy}{\bfseries Prepared for} & \textcolor{slate}{Photonic Bio PUF Key Generator project}\\ \hline
+\textcolor{navy}{\bfseries Document type} & \textcolor{slate}{Market strategy, returning-user reliability, and Bio Key security assurance}\\ \hline
+\textcolor{navy}{\bfseries Review period} & \textcolor{slate}{December 2026}\\ \hline
+\textcolor{navy}{\bfseries Status} & \textcolor{slate}{Planning / internal project review}\\
+\end{tabular}
+\end{center}
+\newpage
+
 \textbf{Executive perspective.} The Photonic Bio PUF Key Generator can be commercialized as a high-assurance, privacy-preserving biometric authentication platform. By combining laser-speckle sensing of skin microstructure, temporal blood-flow liveness analysis, BCH error correction, and fuzzy extraction into a 256-bit cryptographic key, it can provide strong authentication without storing raw biometric data.
 
 Commercial success depends on reliably recognizing previously enrolled users under real-world variation, resisting presentation attacks, and treating Bio Keys as revocable, derived cryptographic credentials rather than immutable biometric identifiers.
 
-\section{Commercial Positioning}
+\section{Commercial positioning}
 The recommended market position is: \textbf{A living, physically unclonable biometric credential that derives a cryptographic key at the point of authentication.} This goes beyond a conventional fingerprint reader by emphasizing hardware-rooted security, liveness verification, and zero storage of raw biometric templates.
 
 The core architecture (coherent laser backscattering, speckle-pattern capture, temporal Doppler variance for liveness, fuzzy extraction with BCH correction, and immediate key erasure) supports a differentiated security product. Claims must nevertheless be measured and precise: skin speckle changes with pressure, hydration, temperature, lighting, and aging. The system should be marketed as a high-assurance authentication factor, not an infallible biometric replacement.
 
-\section{Target Markets}
-\begin{center}\rowcolors{2}{white}{lightbg}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.213\linewidth}>{\raggedright\arraybackslash}p{0.399\linewidth}>{\raggedright\arraybackslash}p{0.319\linewidth}}
-\toprule
-\cellcolor{navy}\color{white}\textbf{Market segment} & \cellcolor{navy}\color{white}\textbf{Value proposition} & \cellcolor{navy}\color{white}\textbf{Likely buyers} \\
-\midrule
+\section{Target markets}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{lightrow}
+\arrayrulecolor{border}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{65mm}>{\raggedright\arraybackslash}p{52mm}@{}}
+\rowcolor{navy}\color{white}\bfseries Market segment & \color{white}\bfseries Value proposition & \color{white}\bfseries Likely buyers \\
 High-security access & Contactless, liveness-checked authentication for restricted sites & Data centers, defense, laboratories, critical infrastructure \\
 Financial services & Strong customer authentication and transaction authorization & Banks, payment terminals, ATM and kiosk vendors \\
 Enterprise identity & Passwordless or hardware-backed privileged access & Enterprises, government agencies, cloud-security vendors \\
 IoT and embedded devices & Device onboarding and key generation without stored secrets & Industrial IoT, medical devices, smart infrastructure \\
 Supply-chain assurance & Photonic PUF-based component identity and anti-counterfeiting & Semiconductor, photonics, and hardware manufacturers \\
-\bottomrule
-\end{tabular}\end{center}
+\end{tabular}\par
+}
 These segments match the project's identified future applications: secure chiplets, IoT hardware, supply-chain assurance, anti-counterfeiting, and hardware assurance for optical systems.
 
-\section{Recommended Product Architecture}
+\section{Recommended product architecture}
 The product should be sold as a modular authentication platform rather than a single monolithic device.
 
 \begin{itemize}
@@ -63,7 +118,7 @@ The product should be sold as a modular authentication platform rather than a si
 \end{itemize}
 Zero-storage enforcement is a major differentiator. The system retains only public helper data and enrollment metadata, never raw speckle frames or derived private keys.
 
-\section{Reliability for Returning Users}
+\section{Reliability for returning users}
 Reliable recognition of previously authenticated people requires distinguishing a genuine repeat presentation from sensor and biological noise without accepting impostors. The dual-threshold approach (spatial Hamming-distance verification plus temporal Doppler variance) should be retained, with a more rigorous enrollment and decision model for production.
 
 \subsection{Enrollment design}
@@ -88,15 +143,16 @@ The fuzzy extractor corrects errors only within its designed Hamming-distance th
 \end{enumerate}
 This layering prevents a system from passing liveness yet failing to distinguish users, or matching a user yet missing a spoof.
 
-\section{Making Bio Keys Reliable}
+\section{Making Bio Keys reliable}
 Bio Keys are reliable when treated as \textbf{derived, revocable cryptographic credentials}. At authentication time the system recreates the key from a live presentation, uses it to sign a challenge or establish a session key, and then erases it. The key is never stored in a database or exposed to the host.
 
 \subsection{Core reliability metrics}
-\begin{center}\rowcolors{2}{white}{lightbg}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.292\linewidth}>{\raggedright\arraybackslash}p{0.638\linewidth}}
-\toprule
-\cellcolor{navy}\color{white}\textbf{Metric} & \cellcolor{navy}\color{white}\textbf{Commercial requirement} \\
-\midrule
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{lightrow}
+\arrayrulecolor{border}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{52mm}>{\raggedright\arraybackslash}p{100mm}@{}}
+\rowcolor{navy}\color{white}\bfseries Metric & \color{white}\bfseries Commercial requirement \\
 False rejection rate (FRR) & Legitimate daily users are not repeatedly locked out; test across skin conditions, aging, injuries, and environments. \\
 False acceptance rate (FAR) & Low enough for the deployment threat model; validate on large, demographically diverse sets. \\
 Equal error rate (EER) & Report as a reference metric, not the sole deployment metric. \\
@@ -104,14 +160,15 @@ Failure to enroll (FTE) & Percentage of users unable to enroll successfully. \\
 Failure to acquire (FTA) & Failed capture attempts under realistic operating conditions. \\
 Key-reproduction success rate & Proportion of genuine attempts recovering the exact 256-bit key after BCH correction. \\
 Latency & End-to-end authentication fast enough for kiosk, door, or payment use. \\
-\bottomrule
-\end{tabular}\end{center}
+\end{tabular}\par
+}
+
 \subsection{Error correction and helper data}
 BCH coding suits bounded bit errors, but its performance must be characterized empirically. The system should quantize speckle features into a stable binary string, mask unstable bits, select BCH parameters from measured intra-user variation, and protect helper data against manipulation and linkage attacks.
 
 Never claim perfect reproducibility. State a measured probability of key reproduction under defined capture conditions, the BCH correction capacity, and the behavior when the error threshold is exceeded.
 
-\section{Security Assurance}
+\section{Security assurance}
 The system must be validated both as a biometric authentication system and as a cryptographic key-derivation system. These are separate assurance problems, and conflating them weakens the security case.
 
 \subsection{Presentation-attack defense}
@@ -128,31 +185,36 @@ Testing should follow ISO/IEC 30107 and report attack-specific metrics such as A
 \item Side-channel testing for timing, power, electromagnetic, and optical leakage.
 \item Secure key lifecycle: protected generation, immediate memory wiping, secure boot, and no off-device transmission of raw templates.
 \end{itemize}
-\section{Commercialization Roadmap}
-\begin{center}\rowcolors{2}{white}{lightbg}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.199\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.306\linewidth}}
-\toprule
-\cellcolor{navy}\color{white}\textbf{Phase} & \cellcolor{navy}\color{white}\textbf{Focus} & \cellcolor{navy}\color{white}\textbf{Deliverables} \\
-\midrule
+
+\section{Commercialization roadmap}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{lightrow}
+\arrayrulecolor{border}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{32mm}>{\raggedright\arraybackslash}p{70mm}>{\raggedright\arraybackslash}p{50mm}@{}}
+\rowcolor{navy}\color{white}\bfseries Phase & \color{white}\bfseries Focus & \color{white}\bfseries Deliverables \\
 1. Laboratory validation & Reproducible reference design; statistically meaningful dataset; defined operating envelope (illumination, distance, pressure, orientation, temperature, humidity, aging) & FAR, FRR, EER, FTE, FTA, key-recovery rate, BER before and after BCH, liveness error rates, failure modes \\
 2. Pilot product & Sealed manufacturable enclosure, calibrated illumination, secure element, tamper detection, SDK; 50 to 200 users in a controlled site & Operational FRR, onboarding time, latency, support incidents, attack-test results \\
 3. Certification and compliance & ISO/IEC 30107 PAD testing, privacy impact assessment, consent, minimization, retention and deletion, secure development, FIDO2 or PKI interoperability & Test reports, compliance documentation, interoperability evidence \\
 4. Scale and differentiate & Integrated photonic/CMOS module replacing the benchtop laser-camera setup & Lower cost and size, calibration stability, supply-chain security \\
-\bottomrule
-\end{tabular}\end{center}
-\section{Business Model}
+\end{tabular}\par
+}
+
+\section{Business model}
 \begin{itemize}
 \item \textbf{Hardware plus subscription:} Sell the sensor or terminal; charge annually for device management, threat updates, revocation, audit logs, and support.
 \item \textbf{SDK and licensing:} License the sensing, fuzzy-extraction, liveness, and key-derivation stack to access-control, kiosk, or IoT manufacturers.
 \item \textbf{Secure-module licensing:} License the photonic PUF root-of-trust component to chip and photonics vendors.
 \item \textbf{Managed identity service:} Offer enrollment, credential lifecycle, fraud analytics, and compliance reporting.
 \end{itemize}
-\section{Key Commercial Risks}
-\begin{center}\rowcolors{2}{white}{lightbg}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.226\linewidth}>{\raggedright\arraybackslash}p{0.306\linewidth}>{\raggedright\arraybackslash}p{0.399\linewidth}}
-\toprule
-\cellcolor{navy}\color{white}\textbf{Risk} & \cellcolor{navy}\color{white}\textbf{Commercial impact} & \cellcolor{navy}\color{white}\textbf{Mitigation} \\
-\midrule
+
+\section{Key commercial risks}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{lightrow}
+\arrayrulecolor{border}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{40mm}>{\raggedright\arraybackslash}p{50mm}>{\raggedright\arraybackslash}p{62mm}@{}}
+\rowcolor{navy}\color{white}\bfseries Risk & \color{white}\bfseries Commercial impact & \color{white}\bfseries Mitigation \\
 Skin variation over time & Legitimate users become unrecoverable & Multi-session enrollment, adaptive thresholds, secure re-enrollment \\
 Environmental drift & False accepts or rejects & Calibration, normalization, controlled illumination, drift monitoring \\
 Spoofing & Unauthorized access & Independent PAD signals, challenge-response, attack testing, rate limits \\
@@ -161,12 +223,15 @@ Privacy regulation & Market-access and legal risk & Zero raw-template storage, c
 Optical manufacturing variation & Inconsistent device behavior & Factory calibration, per-device reference data, quality control \\
 Single-factor reliance & Account takeover if sensor is bypassed & Device attestation, PIN, behavioral signals, step-up authentication \\
 Key leakage & Credential compromise & Secure element, memory wiping, secure boot, side-channel defenses \\
-\bottomrule
-\end{tabular}\end{center}
-\section{Recommended Positioning Statement}
-\begin{tcolorbox}[colback=lightbg,colframe=navy,boxrule=0pt,leftrule=3pt,arc=0pt]
-\textbf{Photonic BioKey:} a privacy-preserving, liveness-verified biometric key generator that derives a 256-bit cryptographic credential at authentication time, without storing raw biometric data.
-\end{tcolorbox}
-This positioning emphasizes what customers buy: reliable recognition of returning users, resistance to spoofing, and cryptographic assurance without retained biometric templates. Success will depend on longitudinal validation, standardized presentation-attack testing, secure key lifecycle management, and a design that remains reliable under real-world variation.
+\end{tabular}\par
+}
+
+\section{Recommended positioning statement}
+\begin{center}
+\setlength{\fboxsep}{7pt}
+{\color{totalrow}\fcolorbox{totalrow}{totalrow}{%
+\parbox{150mm}{\color{ink}\textbf{Photonic BioKey:} a privacy-preserving, liveness-verified biometric key generator that derives a 256-bit cryptographic credential at authentication time, without storing raw biometric data.}}}
+\end{center}
+This positioning emphasizes what customers buy: reliable recognition of returning users, resistance to spoofing, and cryptographic assurance without retained biometric templates. Success will depend on longitudinal validation, standardized presentation attack testing, secure key lifecycle management, and a design that stays reliable under real-world variation.
 
 \end{document}
